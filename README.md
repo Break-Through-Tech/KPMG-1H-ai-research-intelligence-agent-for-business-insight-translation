@@ -1,121 +1,78 @@
-# AI Studio Challenge Project Title
+# KPMG AI Research Intelligence Agent
 
-> 💡 **Note for the team:** This is just a template. Update the above title with your AI Studio Challenge Project name. Remove all guidance notes and example text in this template and populate this README with your own content. You can work on this README throughout AI Studio, and get feedback from your AI Studio Coach and Challenge Advisor before finalizing it.  
+Break Through Tech Fall AI Studio · KPMG Challenge
 
----
+## Project Overview
 
-### 👥 **Team Members**
+Our team built a research assistant that helps consultants turn AI research papers into business insights. A user asks a question, and the assistant retrieves relevant passages from research PDFs and generates a concise answer with citations.
 
-**Example:**
+## Objectives
 
-| Name             | GitHub Handle | Contribution                                                             |
-|------------------|---------------|--------------------------------------------------------------------------|
-| Taylor Nguyen    | @taylornguyen | Data exploration, visualization, overall project coordination            |
-| Jordan Ramirez   | @jramirez     | Data collection, exploratory data analysis (EDA), dataset documentation  |
-| Amina Hassan     | @aminahassan  | Data preprocessing, feature engineering, data validation                 |
-| Priya Mehta      | @pmehta       | Model selection, hyperparameter tuning, model training and optimization  |
-| Chris Park       | @chrispark    | Model evaluation, performance analysis, results interpretation           |
+- Help users find relevant information across AI research papers.
+- Translate technical findings into language a business audience can use.
+- Include citations so users can check the sources behind an answer.
 
----
+## Methodology
 
-## 🎯 **Project Highlights**
+We extracted text from five research PDFs with PyMuPDF, split it into chunks, and generated embeddings with Sentence Transformers. We stored the embeddings in ChromaDB. For each question, the system retrieved up to five relevant chunks and passed them to Llama 3.2 through Ollama to generate an answer.
 
-**Example:**
+```mermaid
+flowchart LR
+    A[Research PDFs] --> B[Text chunks]
+    B --> C[ChromaDB index]
+    C --> D[Relevant passages]
+    D --> E[Answer with citations]
+```
 
-- Developed a machine learning model using `[model type/technique]` to address `[challenge project task]`.
-- Achieved `[key metric or result]`, demonstrating `[value or impact]` for `[host company]`.
-- Generated actionable insights to inform business decisions at `[host company or stakeholders]`.
-- Implemented `[specific methodology]` to address industry constraints or expectations.
+## Results and Key Findings
 
----
+The example notebook indexed 309 chunks from five research papers. In one demonstration, answer generation took 27.89 seconds for a question about the business benefits of AI model routing. This was a single timed example.
 
-## 👩🏽‍💻 **Setup and Installation**
-
-**Provide step-by-step instructions so someone else can run your code and reproduce your results. Depending on your setup, include:**
-
-* How to clone the repository
-* How to install dependencies
-* How to set up the environment
-* How to access the dataset(s)
-* How to run the notebook or scripts
-
----
-
-## 🏗️ **Project Overview**
-
-**Describe:**
-
-- How this project is connected to the Break Through Tech AI Program
-- Your AI Studio host company and the project objective and scope
-- The real-world significance of the problem and the potential impact of your work
-
----
-
-## 📊 **Data Exploration**
-
-**You might consider describing the following (as applicable):**
-
-* The dataset(s) used: origin, format, size, type of data
-* Data exploration and preprocessing approaches
-* Insights from your Exploratory Data Analysis (EDA)
-* Challenges and assumptions when working with the dataset(s)
-
-**Potential visualizations to include:**
-
-* Plots, charts, heatmaps, feature visualizations, sample dataset images
-
----
-
-## 🧠 **Model Development**
-
-**You might consider describing the following (as applicable):**
-
-* Model(s) used (e.g., CNN with transfer learning, regression models)
-* Feature selection and Hyperparameter tuning strategies
-* Training setup (e.g., % of data for training/validation, evaluation metric, baseline performance)
+The notebook also shows why checking citations matters. Multiple chunks can come from the same paper, so retrieving five chunks may still produce an answer based on a narrow set of sources.
 
 
----
+### Sample PDFs
+The demo uses five research PDFs as its sample dataset. The notebook extracts text from these files, indexes it in ChromaDB, and retrieves relevant passages to answer sample business questions.
 
-## 📈 **Results & Key Findings**
+1. [Pandora's AI Model Routing Box](https://github.com/Break-Through-Tech/KPMG-1H-ai-research-intelligence-agent-for-business-insight-translation/blob/main/data/2608.20316v1_Pandora's%20AI%20Model%20Routing%20Box%20Efficient%20Allocation%20with%20Costly%20Value%20Estimation.pdf)
+2. [AI4AI-Bench](https://github.com/Break-Through-Tech/KPMG-1H-ai-research-intelligence-agent-for-business-insight-translation/blob/main/data/2608.20318v1_AI4AI-Bench%20Benchmarking%20LLM%20Agents%20in%20Algorithmic%20Design%20for%20Recursive%20Self-Imp.pdf)
+3. [Inducing Task Models from Computer-Use Traces](https://github.com/Break-Through-Tech/KPMG-1H-ai-research-intelligence-agent-for-business-insight-translation/blob/main/data/2608.20319v1_Inducing%20Task%20Models%20from%20Computer-Use%20Traces.pdf)
+4. [An Agentic Approach for Active Data Collection](https://github.com/Break-Through-Tech/KPMG-1H-ai-research-intelligence-agent-for-business-insight-translation/blob/main/data/2608.20320v1_An%20Agentic%20Approach%20for%20Active%20Data%20Collection%2C%20Travel%20Behavior%20Modeling%2C%20and%20We.pdf)
+5. [G-CARL: Grounded Checklist-Aligned Reward Learning](https://github.com/Break-Through-Tech/KPMG-1H-ai-research-intelligence-agent-for-business-insight-translation/blob/main/data/2608.20331v1_G-CARL%20Grounded%20Checklist-Aligned%20Reward%20Learning%20for%20Patient-Oriented%20Medical%20R.pdf)
 
-**You might consider describing the following (as applicable):**
+### Demo Notebook
 
-* Performance metrics (e.g., Accuracy, F1 score, RMSE)
-* How your model performed
-* Insights from evaluating model fairness
+[Open the Jupyter notebook with example questions and outputs](https://github.com/Break-Through-Tech/KPMG-1H-ai-research-intelligence-agent-for-business-insight-translation/blob/main/notebooks/analysis.ipynb).
 
-**Potential visualizations to include:**
 
-* Confusion matrix, precision-recall curve, feature importance plot, prediction distribution, outputs from fairness or explainability tools
+## Setup and Evaluation
 
----
+### Run the demo locally
 
-## 🚀 **Next Steps**
+1. Clone or download this repository and open the project folder.
+2. In your Python environment, install the notebook dependencies:
+   `python -m pip install jupyter pymupdf sentence-transformers chromadb ollama`
+3. Install and start Ollama, then download the model with
+   `ollama pull llama3.2:3b`.
+4. Start Jupyter with `jupyter notebook` from the project folder and open
+   `notebooks/analysis.ipynb`. The five sample PDFs are already in `data/`.
+5. Run the cells that parse the PDFs, create embeddings, and build the
+   ChromaDB index. Then run the sample question cells. Run the cell that
+   defines `question` and `results` before running the timing cell.
 
-**You might consider addressing the following (as applicable):**
+### Evaluate the demo
 
-* What are some of the limitations of your model?
-* What would you do differently with more time/resources?
-* What additional datasets or techniques would you explore?
+Try the sample question “What are the business benefits of AI model routing?”
+Open the cited PDF pages and check whether they support the answer. Record
+the answer-generation time and the model used so you can compare runs.
 
----
 
-## 📝 **License**
+## Individual Contributions
 
-Specify how your project can be used by others. Choose an appropriate license and link it here (e.g., MIT, Apache 2.0). Make sure your Challenge Advisor approves of the selected license type. 
+**Eman Mirza** — I worked on PDF parsing, text chunking, and retrieval with ChromaDB. I integrated Ollama to generate answers from retrieved passages and tested the workflow with example business questions.
 
-**Example:**
-This project is licensed under the MIT License.
+## Next Steps
 
----
-
-## 📄 **References** (Optional but encouraged)
-
-Cite relevant papers, articles, or resources that supported your project.
-
----
-
-## 🙏 **Acknowledgements** (Optional but encouraged)
-
-Thank your Challenge Advisor, host company representatives, TA, and others who supported your project.
+- Build a benchmark of questions with expected source passages.
+- Check whether each citation supports the claim it accompanies.
+- Compare retrieval quality and response time across chunk sizes.
